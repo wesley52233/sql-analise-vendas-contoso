@@ -1,13 +1,11 @@
-#  Análise de Vendas e Cruzamento de Dados com SQL (Contoso Retail DW)
+# Análise de Vendas com SQL - Base Contoso
 
-## Objetivo de Negócio
-Extrair, tratar e cruzar dados transacionais de vendas (`FactSales`) com tabelas dimensionais de produtos (`DimProduct`) e lojas (`DimStore`) para identificar os principais geradores de receita e volume da operação.
+Repositório criado para praticar consultas SQL aplicadas a cenários comerciais, utilizando o banco de dados **Contoso Retail DW** no SQL Server.
 
-##  Conceitos e Técnicas Aplicadas
-* **Cruzamento de Tabelas (`INNER JOIN`):** Integração entre tabela Fato e Dimensões através de chaves primárias e estrangeiras (`ProductKey` e `StoreKey`).
-* **Saneamento de Dados (`WHERE`):** Aplicação de regras de negócio para recorte temporal e exclusão de registros com devoluções (`ReturnQuantity = 0`).
-* **Agregação e Inteligência (`GROUP BY` e `HAVING`):** Consolidação de métricas financeiras (`SUM`) e filtragem de grupos de alta performance (faturamento superior a $ 500 mil).
-* **Otimização e Ranqueamento (`TOP` e `ORDER BY`):** Controle de leitura em banco e ordenação decrescente para tomada de decisão.
+### O que foi feito neste projeto:
+* **Cruzamento de dados (`INNER JOIN`):** Junção da tabela fato (`FactSales`) com as dimensões de produto (`DimProduct`) e loja (`DimStore`) pelas chaves `ProductKey` e `StoreKey`.
+* **Filtros de negócio (`WHERE`):** Recorte de vendas a partir de 2009, considerando apenas pedidos com mais de 1 item e sem devoluções (`ReturnQuantity = 0`).
+* **Agrupamento e métricas (`GROUP BY` e `HAVING`):** Cálculo de faturamento total e volume vendido por marca e classe, filtrando apenas grupos com receita acima de $ 500.000.
 
-##  Próximos Passos
-* Conectar estas consultas tratadas ao **Power BI** utilizando modelagem **Star Schema** para construção de um dashboard executivo.
+### Próximo passo:
+Levar essa estrutura de dados para o **Power BI** (modelagem Star Schema) para construir a visualização em dashboard.
